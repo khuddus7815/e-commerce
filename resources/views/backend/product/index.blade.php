@@ -71,8 +71,13 @@
                     <td>  {{$product->discount}}% OFF</td>
                     <td>{{$product->size}}</td>
                     <td>{{$product->condition}}</td>
-                    <td> {{ucfirst($product->brand->title)}}</td>
-                    <td>
+<td>
+    @if($product->brand)
+        {{ucfirst($product->brand->title)}}
+    @else
+        N/A  {{-- Or 'No Brand' --}}
+    @endif
+</td>                    <td>
                       @if($product->stock>0)
                       <span class="badge badge-primary">{{$product->stock}}</span>
                       @else
